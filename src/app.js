@@ -235,7 +235,13 @@ $('#dayline').innerHTML = S.map(s => {
 $('#foot-sanctuaries').innerHTML = S.map(s => `<li><span>${s.time}</span><a href="#${anchorOf(s.id)}">${s.name}, ${s.short}</a></li>`).join('');
 // Menu
 $('#menu-list').innerHTML = S.map((s, i) => `<li><a class="menu__link" href="#${anchorOf(s.id)}" data-id="${s.id}" style="--i:${i}"><span class="menu__time">${s.time}</span><span class="menu__name">${s.name}</span><span class="menu__where">${s.hourLabel}<br>${s.region}</span></a></li>`).join('');
-$('#menu-frames').innerHTML = S.map((s, i) => `<img ${pic(s.img, 'port', '460px')} alt="" data-id="${s.id}" loading="lazy" decoding="async"${i === 0 ? ' class="is-on"' : ''}>`).join('');
+// Menu previews are only shown on wide screens, so they are only fetched there, on first open.
+let menuFramesBuilt = false;
+function buildMenuFrames() {
+  if (menuFramesBuilt || !matchMedia('(min-width: 901px)').matches) return;
+  menuFramesBuilt = true;
+  $('#menu-frames').innerHTML = S.map((s, i) => `<img ${pic(s.img, 'port', '460px')} alt="" data-id="${s.id}" decoding="async"${i === 0 ? ' class="is-on"' : ''}>`).join('');
+}
 $('#menu-caption').textContent = `${S[0].lat.toFixed(4)}° · ${S[0].lon.toFixed(4)}°`;
 // Letters
 $('#letters').innerHTML = LETTERS.map(l => {
@@ -607,7 +613,7 @@ $$('dialog').forEach(d => {
 
 // Menu
 const menu = $('#menu');
-$$('[data-menu-open]').forEach(b => b.addEventListener('click', () => openDialog(menu)));
+$$('[data-menu-open]').forEach(b => b.addEventListener('click', () => { buildMenuFrames(); openDialog(menu); }));
 $$('.menu__link', menu).forEach(a => {
   const show = () => {
     $$('#menu-frames img').forEach(img => img.classList.toggle('is-on', img.dataset.id === a.dataset.id));

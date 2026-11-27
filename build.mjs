@@ -14,7 +14,7 @@ const page = read('src/index.src.html')
   .split('/*@CSS*/').join(read('src/styles.css'))
   .split('/*@JS*/').join(read('src/app.js'));
 
-rmSync(out, { recursive: true, force: true });
+try { rmSync(out, { recursive: true, force: true }); } catch (e) { /* folder in use, e.g. by a local server: overwrite in place */ }
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'public'), out, { recursive: true });
 writeFileSync(join(out, 'index.html'), `<!doctype html>\n<html lang="en">\n${page}\n</html>\n`);
