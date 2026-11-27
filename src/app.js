@@ -199,10 +199,15 @@ const LETTERS = [
 /* =========================================================
    Smooth scroll
    ========================================================= */
+// Lenis loads asynchronously; until it arrives (or if it never does) scrolling is native.
 let lenis = null;
-if (!REDUCE && typeof window.Lenis === 'function') {
+function initLenis() {
+  if (lenis || REDUCE || typeof window.Lenis !== 'function') return;
   try { lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true }); } catch (e) { lenis = null; }
+  if (lenis && doc.classList.contains('is-locked')) lenis.stop();
 }
+initLenis();
+if (!lenis) { const tag = document.getElementById('lenis-js'); if (tag) tag.addEventListener('load', initLenis); }
 function scrollToY(y, duration) {
   const dist = Math.abs(y - window.scrollY);
   if (lenis) lenis.scrollTo(y, { duration: duration || clamp(dist / 2600, 1.2, 3.4), easing: easeInOut });

@@ -7,7 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="author" content="Ian Fredrick Alindi">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap">
+<!-- Fonts load without blocking the first paint; the opening veil covers the swap. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap">
+<script>(function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap'; document.head.appendChild(l); })();</script>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap"></noscript>
+<script id="lenis-js" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" async></script>
 <link rel="preload" as="image" href="assets/img/hero-p1152.webp" imagesrcset="assets/img/hero-p768.webp 768w, assets/img/hero-p1152.webp 1152w" imagesizes="75vh" media="(orientation: portrait) and (max-width: 1100px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-2600.webp" imagesrcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2600.webp 2600w" imagesizes="100vw" media="not all and (orientation: portrait) and (max-width: 1100px)" fetchpriority="high">
 <style>/*@CSS*/</style>
@@ -537,5 +541,4 @@
 
 <audio id="ambience" src="assets/media/ambience.mp3" loop preload="none"></audio>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>/*@JS*/</script>
