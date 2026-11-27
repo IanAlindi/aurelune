@@ -56,7 +56,6 @@
     <span class="clock__read"><span class="clock__time">05:42</span><span class="clock__place">Cielo · Dolomites</span></span>
   </button>
   <div class="nav__actions">
-    <button class="navbtn sound" type="button" aria-pressed="false" id="sound-toggle"><span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="navbtn__label">Sound</span></button>
     <button class="navbtn navbtn--menu" type="button" data-menu-open><span class="navbtn__label">The day</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
     <a class="btn btn--pill" href="#reserve">Reserve</a>
   </div>
@@ -532,12 +531,9 @@
   <div class="reveal__card" id="reveal-card" hidden></div>
 </dialog>
 
-<div class="nudge" id="nudge" hidden>
-  <span class="nudge__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-  <p>This day has a soundtrack.</p>
-  <button class="navbtn" type="button" id="nudge-play">Listen</button>
-  <button class="nudge__x" type="button" id="nudge-x" aria-label="Dismiss"><span class="x" aria-hidden="true"></span></button>
-</div>
+<button class="vis" id="sound-toggle" type="button" aria-pressed="true" aria-label="Music is on. Mute it" title="Mute music">
+  <span class="vis__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</button>
 
 <audio id="ambience" src="assets/media/ambience.mp3" loop preload="none"></audio>
 

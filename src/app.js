@@ -781,51 +781,104 @@ function shimmer(container, count = 60) {
 }
 
 /* =========================================================
-   Sound: ambient score, darker as the night deepens
+   Sound: the ambient score starts by itself, darkens as the night
+   deepens, and is muted or played from the live visualiser in the
+   bottom-right corner. Browsers only allow sound after the visitor's
+   first tap, click or key press, so when autoplay is refused the
+   score fades in on that first interaction. Muting is remembered.
    ========================================================= */
 const audio = $('#ambience'); const sBtn = $('#sound-toggle');
-const snd = { on: false, ctx: null, gain: null, filter: null, base: .7, lastF: 0 };
+const visBars = $$('.vis__bars i', sBtn);
+const snd = {
+  on: false, want: store.get('aurelune-sound') !== 'off' && !SAVE,
+  ctx: null, gain: null, filter: null, analyser: null, data: null, base: .7, lastF: 0, levels: visBars.map(() => .14)
+};
+function setVis(state) { // 'on' | 'waiting' | 'off'
+  sBtn.classList.toggle('is-on', state === 'on');
+  sBtn.classList.toggle('is-waiting', state === 'waiting');
+  sBtn.classList.toggle('is-off', state === 'off');
+  const audible = state !== 'off';
+  sBtn.setAttribute('aria-pressed', String(audible));
+  sBtn.setAttribute('aria-label', audible ? 'Music is on. Mute it' : 'Music is muted. Play it');
+  sBtn.title = audible ? 'Mute music' : 'Play music';
+  if (state !== 'on') visBars.forEach(b => b.style.removeProperty('--h'));
+}
+function buildGraph() {
+  if (snd.ctx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    snd.ctx = new AC();
+    const src = snd.ctx.createMediaElementSource(audio);
+    snd.filter = snd.ctx.createBiquadFilter(); snd.filter.type = 'lowpass'; snd.filter.frequency.value = 16000; snd.filter.Q.value = .5;
+    snd.gain = snd.ctx.createGain(); snd.gain.gain.value = 0;
+    snd.analyser = snd.ctx.createAnalyser(); snd.analyser.fftSize = 128; snd.analyser.smoothingTimeConstant = .8;
+    snd.data = new Uint8Array(snd.analyser.frequencyBinCount);
+    src.connect(snd.filter).connect(snd.gain).connect(snd.analyser).connect(snd.ctx.destination);
+  } catch (e) { snd.ctx = null; }
+}
+const waitMs = ms => new Promise(r => setTimeout(r, ms));
 async function soundOn() {
+  if (snd.on) return true;
   audio.preload = 'auto';
-  if (!snd.ctx) {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      snd.ctx = new AC();
-      const src = snd.ctx.createMediaElementSource(audio);
-      snd.filter = snd.ctx.createBiquadFilter(); snd.filter.type = 'lowpass'; snd.filter.frequency.value = 16000; snd.filter.Q.value = .5;
-      snd.gain = snd.ctx.createGain(); snd.gain.gain.value = 0;
-      src.connect(snd.filter).connect(snd.gain).connect(snd.ctx.destination);
-    } catch (e) { snd.ctx = null; }
-  }
-  try { if (snd.ctx && snd.ctx.state === 'suspended') await snd.ctx.resume(); await audio.play(); } catch (e) { return; }
+  buildGraph();
+  if (snd.ctx && snd.ctx.state !== 'running') { try { await Promise.race([snd.ctx.resume(), waitMs(500)]); } catch (e) { /* not allowed yet */ } }
+  if (snd.ctx && snd.ctx.state !== 'running') return false;
+  try { await audio.play(); } catch (e) { return false; }
   snd.on = true;
-  if (snd.gain) { const t = snd.ctx.currentTime; snd.gain.gain.cancelScheduledValues(t); snd.gain.gain.setValueAtTime(snd.gain.gain.value, t); snd.gain.gain.linearRampToValueAtTime(snd.base, t + 3.5); }
-  else { audio.volume = .7; }
-  sBtn.classList.add('is-on'); sBtn.setAttribute('aria-pressed', 'true'); hideNudge(true);
+  if (snd.gain) { const t = snd.ctx.currentTime; snd.gain.gain.cancelScheduledValues(t); snd.gain.gain.setValueAtTime(snd.gain.gain.value, t); snd.gain.gain.linearRampToValueAtTime(snd.base, t + 4); }
+  else audio.volume = .7;
+  setVis('on');
+  return true;
 }
 function soundOff() {
-  snd.on = false; sBtn.classList.remove('is-on'); sBtn.setAttribute('aria-pressed', 'false');
-  if (snd.gain) { const t = snd.ctx.currentTime; snd.gain.gain.cancelScheduledValues(t); snd.gain.gain.setValueAtTime(snd.gain.gain.value, t); snd.gain.gain.linearRampToValueAtTime(0, t + 1.4); setTimeout(() => { if (!snd.on) audio.pause(); }, 1500); }
+  snd.on = false;
+  if (snd.gain) { const t = snd.ctx.currentTime; snd.gain.gain.cancelScheduledValues(t); snd.gain.gain.setValueAtTime(snd.gain.gain.value, t); snd.gain.gain.linearRampToValueAtTime(0, t + 1.2); setTimeout(() => { if (!snd.on) audio.pause(); }, 1300); }
   else audio.pause();
+  setVis('off');
 }
-sBtn.addEventListener('click', () => (snd.on ? soundOff() : soundOn()));
+// If the browser refused to autoplay, the first tap, click or key press anywhere starts the score.
+const GESTURES = ['pointerdown', 'keydown', 'touchend'];
+function armGestures() { GESTURES.forEach(g => addEventListener(g, onFirstGesture, { capture: true, passive: true })); }
+function onFirstGesture(e) {
+  if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab')) return;
+  if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return; // the visualiser handles itself
+  GESTURES.forEach(g => removeEventListener(g, onFirstGesture, true));
+  if (snd.want && !snd.on) soundOn().then(ok => { if (!ok && snd.want) armGestures(); });
+}
+sBtn.addEventListener('click', () => {
+  if (snd.want) { snd.want = false; store.set('aurelune-sound', 'off'); soundOff(); }
+  else { snd.want = true; store.set('aurelune-sound', 'on'); soundOn().then(ok => { if (!ok) { setVis('waiting'); armGestures(); } }); }
+});
+if (snd.want) { setVis('waiting'); soundOn().then(ok => { if (!ok) armGestures(); }); }
+else setVis('off');
+// Quiet while the tab is in the background, back when it returns.
+document.addEventListener('visibilitychange', () => {
+  if (!snd.on) return;
+  if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+});
 function updateSoundTone() {
   if (!snd.on || !snd.filter) return;
   const f = Math.round(900 + Math.pow(currentLuma, 1.6) * 17000);
   if (Math.abs(f - snd.lastF) > 120) { snd.filter.frequency.setTargetAtTime(f, snd.ctx.currentTime, .8); snd.lastF = f; }
+  // the visualiser is driven by the music itself
+  if (!snd.analyser || REDUCE) return;
+  snd.analyser.getByteFrequencyData(snd.data);
+  const n = visBars.length; const t = performance.now() / 1000;
+  for (let pos = 0; pos < n; pos++) {
+    const band = VIS_ORDER[pos] ?? pos; // the deepest band sits in the middle, higher ones toward the edges
+    const a = Math.floor(Math.pow(band / n, 1.3) * 24) + 1, b = Math.floor(Math.pow((band + 1) / n, 1.3) * 24) + 2;
+    let sum = 0; for (let k = a; k < b; k++) sum += snd.data[k];
+    const v = (sum / (b - a) / 255) * (1.2 + band * .9);
+    const sway = .05 * Math.sin(t * 2.1 + pos * 1.7); // keeps quiet passages gently alive
+    snd.levels[pos] = lerp(snd.levels[pos], clamp(.16 + v * .9 + sway, .14, 1), .28);
+    visBars[pos].style.setProperty('--h', snd.levels[pos].toFixed(3));
+  }
 }
+const VIS_ORDER = [3, 1, 0, 2, 4];
 function breathGain(k) {
   if (!snd.on || !snd.gain) return;
   snd.gain.gain.setTargetAtTime(snd.base * (.78 + .32 * k), snd.ctx.currentTime, .3);
 }
-// Nudge
-const nudge = $('#nudge');
-function hideNudge(remember) { if (!nudge.hidden) nudge.hidden = true; if (remember) store.set('aurelune-nudge', '1'); }
-if (!store.get('aurelune-nudge')) {
-  setTimeout(() => { if (!snd.on) { nudge.hidden = false; setTimeout(() => hideNudge(false), 16000); } }, 4800);
-}
-$('#nudge-play').addEventListener('click', soundOn);
-$('#nudge-x').addEventListener('click', () => hideNudge(true));
 
 /* =========================================================
    Live sky: where the light is, right now
