@@ -31,6 +31,10 @@ build.mjs            builds dist/ (index.html with CSS and JS inlined, plus asse
 vercel.json          Vercel build settings and caching headers
 ```
 
+## Share image and icons
+
+`public/og.jpg` (1200 × 630) is the preview shown when the link is shared on WhatsApp, iMessage, X, LinkedIn, Facebook or Slack. `public/favicon.svg` and `public/apple-touch-icon.png` are the browser-tab and home-screen icons. The share image and the home-screen icon are designed as HTML in `scripts/og/` and rendered with `bash scripts/make-og.sh`, which needs Edge or Chrome and ffmpeg. The build writes the site's full address into the share tags, using the production domain Vercel provides, so a custom domain is picked up automatically. To force an address, set `SITE_URL`.
+
 ## Commands
 
 ```

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><mask id="cut"><rect width="64" height="64" fill="#fff"/><circle cx="38.5" cy="27" r="13.6" fill="#000"/></mask></defs>
+  <circle cx="32" cy="32" r="32" fill="#2B2634"/>
+  <circle cx="30.4" cy="33" r="17" fill="#F2E4DF" mask="url(#cut)"/>
+  <circle cx="44.5" cy="19" r="3" fill="#E8B79B"/>
+</svg>
