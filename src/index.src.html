@@ -1,0 +1,541 @@
+<meta charset="utf-8">
+<title>Aurelune</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aurelune: seven sanctuaries at the quiet edges of the earth, told as a single day from first light to the aurora.">
+<meta name="theme-color" content="#F2E4DF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="author" content="Ian Fredrick Alindi">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap">
+<link rel="preload" as="image" href="assets/img/hero-p1152.webp" imagesrcset="assets/img/hero-p768.webp 768w, assets/img/hero-p1152.webp 1152w" imagesizes="75vh" media="(orientation: portrait) and (max-width: 1100px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-2600.webp" imagesrcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2600.webp 2600w" imagesizes="100vw" media="not all and (orientation: portrait) and (max-width: 1100px)" fetchpriority="high">
+<style>/*@CSS*/</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="emblem-cut"><rect width="40" height="40" fill="#fff"/><circle cx="23.6" cy="17.2" r="8.4" fill="#000"/></mask>
+    <symbol id="emblem" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18.6" fill="none" stroke="currentColor" stroke-width=".9"/>
+      <circle cx="19" cy="20.6" r="10" fill="currentColor" mask="url(#emblem-cut)"/>
+      <circle cx="27.4" cy="12.4" r="1.6" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="veil" aria-hidden="true">
+  <div class="veil__inner">
+    <svg class="veil__emblem"><use href="#emblem"/></svg>
+    <p class="veil__mark"><span style="--i:0">A</span><span style="--i:1">U</span><span style="--i:2">R</span><span style="--i:3">E</span><span style="--i:4">L</span><span style="--i:5">U</span><span style="--i:6">N</span><span style="--i:7">E</span></p>
+    <span class="veil__line"></span>
+    <p class="veil__sub">A day at the edge of the imagined</p>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+<a class="skip" href="#prologue">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Aurelune, back to first light">
+    <svg class="mark__emblem" aria-hidden="true"><use href="#emblem"/></svg>
+    <span class="mark__word">Aurelune</span>
+  </a>
+  <button class="clock" type="button" data-menu-open aria-label="Open the day: all seven sanctuaries">
+    <svg class="dial" viewBox="0 0 72 38" aria-hidden="true">
+      <path d="M4 34 A32 32 0 0 1 68 34" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1.2 3.2" opacity=".7"/>
+      <line x1="0" y1="34.5" x2="72" y2="34.5" stroke="currentColor" stroke-width=".7" opacity=".8"/>
+      <g class="dial__body"><circle class="dial__sun" r="3.6" fill="currentColor"/><circle class="dial__halo" r="6.5" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"/></g>
+    </svg>
+    <span class="clock__read"><span class="clock__time">05:42</span><span class="clock__place">Cielo · Dolomites</span></span>
+  </button>
+  <div class="nav__actions">
+    <button class="navbtn sound" type="button" aria-pressed="false" id="sound-toggle"><span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="navbtn__label">Sound</span></button>
+    <button class="navbtn navbtn--menu" type="button" data-menu-open><span class="navbtn__label">The day</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <a class="btn btn--pill" href="#reserve">Reserve</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 05:42 HERO · CIELO ============ -->
+<section class="hero" id="top" data-hour="dawn" data-time="05:42" data-place="Cielo · Dolomites" data-media="1">
+  <div class="hero__media" aria-hidden="true">
+    <picture>
+      <source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/hero-p768.webp 768w, assets/img/hero-p1152.webp 1152w" sizes="75vh">
+      <img class="hero__poster" src="assets/img/hero-2600.webp" srcset="assets/img/hero-1600.webp 1600w, assets/img/hero-2600.webp 2600w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture></video>
+  </div>
+  <canvas class="hero__motes" aria-hidden="true"></canvas>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="eyebrow hero__eyebrow">05:42 · First light over the cloud sea</p>
+    <h1 class="hero__title"><span class="line"><span style="--i:0">There is a place</span></span><span class="line"><span style="--i:1">you have <em>never</em> imagined.</span></span></h1>
+    <p class="hero__lede">Seven sanctuaries at the quiet edges of the earth, joined into a single day. It begins here, above the Dolomites, at first light. It ends beneath the aurora.</p>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#prologue" data-cursor="Begin">Begin the day</a>
+      <button class="btn btn--ghost-light" type="button" data-open="cielo" data-cursor="Step inside">Step inside Cielo</button>
+    </div>
+  </div>
+  <dl class="hero__meta">
+    <div><dt>Sanctuary</dt><dd>Cielo, Dolomites</dd></div>
+    <div><dt>Position</dt><dd>46.5405° N · 12.1357° E</dd></div>
+    <div><dt>Altitude</dt><dd>2,240 m</dd></div>
+    <div><dt>Sunrise</dt><dd>05:42 in June</dd></div>
+  </dl>
+  <div class="breath" aria-hidden="true"><span class="breath__ring"></span><span class="breath__word breath__word--in">breathe in</span><span class="breath__word breath__word--out">breathe out</span></div>
+</section>
+
+<!-- ============ 06:30 PROLOGUE ============ -->
+<section class="prologue" id="prologue" data-hour="dawn" data-time="06:30" data-place="Cielo · Dolomites">
+  <div class="wrap">
+    <p class="eyebrow">06:30 · Before the day begins</p>
+    <p class="prologue__text" data-words>We do not build hotels. We look for the places where the world goes quiet: a ledge above the clouds, a forest older than memory, a lake of salt that holds the whole sky. Then we build just enough to let you stay.</p>
+    <div class="prologue__foot">
+      <p class="prologue__note">Aurelune is seven sanctuaries, each chosen for the one hour of the day when it is more beautiful than anywhere else on earth. Follow them in order and you cross a whole day of light, from the first rose of dawn to the green fire of the aurora.</p>
+      <dl class="tally">
+        <div><dt>Sanctuaries</dt><dd>7</dd></div>
+        <div><dt>Suites in all</dt><dd>68</dd></div>
+        <div><dt>Most guests at one sanctuary</dt><dd>28</dd></div>
+        <div><dt>First light to aurora</dt><dd>20<small>h</small> 32<small>m</small></dd></div>
+      </dl>
+    </div>
+    <nav class="dayline" aria-label="The day in seven hours">
+      <p class="eyebrow dayline__label">The day, in seven hours</p>
+      <ol class="dayline__list" id="dayline"></ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ 08:10 KIRI ============ -->
+<section class="chapter" id="kiri" data-hour="morning" data-time="08:10" data-place="Kiri · Kyoto" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/kiri-p768.webp 768w, assets/img/kiri-p1152.webp 1152w" sizes="75vh"><img src="assets/img/kiri-2600.webp" srcset="assets/img/kiri-1600.webp 1600w, assets/img/kiri-2600.webp 2600w" sizes="100vw" alt="A hinoki-wood pavilion among towering cedars, a stone hot spring steaming in the morning mist" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">08:10</p>
+    <div class="chapter__text">
+      <p class="eyebrow">II · Morning mist · Kitayama, Kyoto</p>
+      <h2 class="chapter__name">Kiri</h2>
+      <p class="chapter__line">Mist moves between cedars that have been tended the same way for six hundred years. A hot spring rises a few steps from your bed.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>35.0790° N · 135.7020° E</dd></div>
+        <div><dt>Altitude</dt><dd>380 m</dd></div>
+        <div><dt>Suites</dt><dd>11</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="kiri" data-cursor="Step inside">Step inside Kiri</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10:20 THE SLOW HOURS ============ -->
+<section class="slow" id="slow-hours" data-hour="late" data-time="10:20" data-place="Kiri · Kyoto">
+  <div class="wrap slow__grid">
+    <figure class="slow__fig slow__fig--a" data-speed="-0.06">
+      <div class="slow__img"><img src="assets/img/tea-1800.webp" srcset="assets/img/tea-900.webp 900w, assets/img/tea-1800.webp 1800w" sizes="(max-width: 900px) 66vw, 34vw" alt="Hands pouring green tea from a clay pot into a celadon cup, cedar forest beyond the paper screens" loading="lazy" decoding="async"></div>
+      <figcaption><span class="mono">08:40</span> Sencha, poured slowly · Kiri</figcaption>
+    </figure>
+    <div class="slow__text">
+      <p class="eyebrow">10:20 · The slow hours</p>
+      <h2 class="h-xl">Nothing here is <em>scheduled.</em></h2>
+      <p>Tea is poured when you wake. The grotto is warm whenever you want it. There is no programme to follow and no one to keep up with. Our hosts plan around you, quietly, the way good friends do.</p>
+      <p class="muted">Every sanctuary keeps one host for every two guests.</p>
+    </div>
+    <figure class="slow__fig slow__fig--b" data-speed="0.08">
+      <div class="slow__img"><img src="assets/img/cave-1800.webp" srcset="assets/img/cave-900.webp 900w, assets/img/cave-1800.webp 1800w" sizes="(max-width: 900px) 66vw, 34vw" alt="A thermal pool inside a stone grotto, a single beam of sunlight falling through an opening in the rock" loading="lazy" decoding="async"></div>
+      <figcaption><span class="mono">11:00</span> The grotto, forty metres into the mountain · Cielo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 12:30 LUMEN ============ -->
+<section class="chapter chapter--right" id="lumen" data-hour="midday" data-time="12:30" data-place="Lumen · Maldives" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/lumen-p768.webp 768w, assets/img/lumen-p1152.webp 1152w" sizes="75vh"><img src="assets/img/lumen-2600.webp" srcset="assets/img/lumen-1600.webp 1600w, assets/img/lumen-2600.webp 2600w" sizes="100vw" alt="Aerial view of a curving boardwalk and five overwater pavilions on a turquoise lagoon" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">12:30</p>
+    <div class="chapter__text">
+      <p class="eyebrow">III · High noon · Laamu Atoll, Maldives</p>
+      <h2 class="chapter__name">Lumen</h2>
+      <p class="chapter__line">At noon the lagoon is so clear the pavilions seem to hover above the sand. The reef begins at the bottom of your steps.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>1.8520° N · 73.4100° E</dd></div>
+        <div><dt>Altitude</dt><dd>1 m</dd></div>
+        <div><dt>Suites</dt><dd>14</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="lumen" data-cursor="Step inside">Step inside Lumen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15:00 BREATHE ============ -->
+<section class="breathe" id="breathe" data-hour="afternoon" data-time="15:00" data-place="Lumen · Maldives">
+  <div class="breathe__bg" aria-hidden="true"><img src="assets/img/float-1800.webp" srcset="assets/img/float-900.webp 900w, assets/img/float-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap breathe__grid">
+    <div class="breathe__text">
+      <p class="eyebrow">15:00 · The afternoon pause</p>
+      <h2 class="h-xl">Stay here for <em>one minute.</em></h2>
+      <p>Six slow breaths: in for four seconds, out for six. At about six breaths a minute, heart rhythm and breathing fall into step. Physiologists call it resonance breathing. We call it arriving.</p>
+      <div class="breathe__actions">
+        <button class="btn btn--solid" type="button" id="breathe-start" data-cursor="Begin">Breathe with us</button>
+        <p class="breathe__status" id="breathe-status" aria-live="polite">One minute · six breaths</p>
+      </div>
+    </div>
+    <div class="orb" id="orb" aria-hidden="true">
+      <svg class="orb__ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" class="orb__track"/><circle cx="100" cy="100" r="97" class="orb__progress" id="orb-progress"/></svg>
+      <div class="orb__core"></div>
+      <span class="orb__word" id="orb-word">breathe</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17:48 AURUM ============ -->
+<section class="chapter" id="aurum" data-hour="golden" data-time="17:48" data-place="Aurum · Namib" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/namib-p768.webp 768w, assets/img/namib-p1152.webp 1152w" sizes="75vh"><img src="assets/img/namib-2600.webp" srcset="assets/img/namib-1600.webp 1600w, assets/img/namib-2600.webp 2600w" sizes="100vw" alt="Canvas and oak pavilions on the crest of a vast apricot dune at golden hour" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">17:48</p>
+    <div class="chapter__text">
+      <p class="eyebrow">IV · Golden hour · Sossusvlei, Namibia</p>
+      <h2 class="chapter__name">Aurum</h2>
+      <p class="chapter__line">The oldest desert on earth, lit the colour of honey. A few pavilions on the crest of a dune, and no one else as far as the horizon.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>24.7275° S · 15.2958° E</dd></div>
+        <div><dt>Altitude</dt><dd>580 m</dd></div>
+        <div><dt>Suites</dt><dd>8</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="aurum" data-cursor="Step inside">Step inside Aurum</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19:05 ESPEJO ============ -->
+<section class="chapter chapter--right" id="espejo" data-hour="blue" data-time="19:05" data-place="Espejo · Uyuni" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/salar-p768.webp 768w, assets/img/salar-p1152.webp 1152w" sizes="75vh"><img src="assets/img/salar-2600.webp" srcset="assets/img/salar-1600.webp 1600w, assets/img/salar-2600.webp 2600w" sizes="100vw" alt="A glass pavilion glowing on the mirror of the Salar de Uyuni at blue hour, a crescent moon above" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">19:05</p>
+    <div class="chapter__text">
+      <p class="eyebrow">V · Blue hour · Salar de Uyuni, Bolivia</p>
+      <h2 class="chapter__name">Espejo</h2>
+      <p class="chapter__line">After the rain, the salt holds the whole sky. For an hour at dusk you cannot tell which way is up.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>20.1338° S · 67.4891° W</dd></div>
+        <div><dt>Altitude</dt><dd>3,656 m</dd></div>
+        <div><dt>Suites</dt><dd>4</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="espejo" data-cursor="Step inside">Step inside Espejo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 20:10 MOMENTS ============ -->
+<section class="moments" id="moments" data-hour="evening" data-time="20:10" data-place="Espejo · Uyuni">
+  <div class="wrap moments__head">
+    <div>
+      <p class="eyebrow">20:10 · Kept moments</p>
+      <h2 class="h-xl">Small hours, <em>kept.</em></h2>
+    </div>
+    <p class="muted moments__hint">Drag, swipe or use the arrow keys to wander through a day of small moments.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Moments from the sanctuaries" data-cursor="Drag">
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/suite-1800.webp" srcset="assets/img/suite-900.webp 900w, assets/img/suite-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="A carved stone bathtub before a window over a sea of clouds" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">06:05</span><strong>The first bath</strong><span>Cielo</span></figcaption></figure>
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/tea-1800.webp" srcset="assets/img/tea-900.webp 900w, assets/img/tea-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="Green tea poured into a celadon cup" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">08:40</span><strong>Sencha, poured slowly</strong><span>Kiri</span></figcaption></figure>
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/cave-1800.webp" srcset="assets/img/cave-900.webp 900w, assets/img/cave-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="A thermal pool in a stone grotto lit by a beam of sun" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">11:00</span><strong>The grotto</strong><span>Cielo</span></figcaption></figure>
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/float-1800.webp" srcset="assets/img/float-900.webp 900w, assets/img/float-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="A woman in white linen floating in clear turquoise water" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">13:15</span><strong>Weightless</strong><span>Lumen</span></figcaption></figure>
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/dinner-1800.webp" srcset="assets/img/dinner-900.webp 900w, assets/img/dinner-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="A candlelit table for two set on a desert dune at dusk, lanterns in the sand" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">18:31</span><strong>A table where the dune ends</strong><span>Aurum</span></figcaption></figure>
+    <figure class="mcard"><div class="mcard__img"><img src="assets/img/igloo-1800.webp" srcset="assets/img/igloo-900.webp 900w, assets/img/igloo-1800.webp 1800w" sizes="(max-width: 900px) 72vw, 26vw" alt="A bed under a glass roof with the green aurora overhead" loading="lazy" decoding="async" draggable="false"></div><figcaption><span class="mcard__time">02:40</span><strong>Fox fires, from bed</strong><span>Revontuli</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 21:00 LIVE SKY ============ -->
+<section class="sky" id="live-sky" data-hour="evening" data-time="21:00" data-place="Everywhere at once">
+  <div class="wrap">
+    <div class="sky__head">
+      <div>
+        <p class="eyebrow">21:00 · The day, right now</p>
+        <h2 class="h-xl">Somewhere, it is always <em>golden hour.</em></h2>
+      </div>
+      <p class="sky__intro">This map is live. It shows where the sun is at this moment and what the light is doing at each sanctuary. There are no borders on it, only light. Drag the dial to watch the next day travel across the earth.</p>
+    </div>
+    <div class="sky__map">
+      <canvas id="sky-canvas" role="img" aria-label="Live map of daylight, twilight and night across the earth, with the seven sanctuaries marked"></canvas>
+      <ul class="sky__legend" aria-hidden="true">
+        <li><i style="--c:#EFE5D3"></i>Day</li><li><i style="--c:#E7B76E"></i>Golden hour</li><li><i style="--c:#8C88C6"></i>Blue hour</li><li><i style="--c:#3D3B6B"></i>Twilight</li><li><i style="--c:#15162C"></i>Night</li>
+      </ul>
+    </div>
+    <div class="sky__controls">
+      <label for="sky-offset" class="eyebrow">Look ahead</label>
+      <input type="range" id="sky-offset" min="0" max="1440" step="5" value="0">
+      <output id="sky-when" for="sky-offset">Now</output>
+      <button class="navbtn" type="button" id="sky-now">Back to now</button>
+    </div>
+    <p class="sky__headline" id="sky-headline" aria-live="polite">Reading the sky…</p>
+    <ol class="sky__list" id="sky-list"></ol>
+  </div>
+</section>
+
+<!-- ============ 23:30 VELA ============ -->
+<section class="chapter" id="vela" data-hour="night" data-time="23:30" data-place="Vela · Atacama" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/atacama-p768.webp 768w, assets/img/atacama-p1152.webp 1152w" sizes="75vh"><img src="assets/img/atacama-2600.webp" srcset="assets/img/atacama-1600.webp 1600w, assets/img/atacama-2600.webp 2600w" sizes="100vw" alt="Domed suites glowing softly in the Atacama Desert under the arch of the Milky Way, a telescope on a stone terrace" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">23:30</p>
+    <div class="chapter__text">
+      <p class="eyebrow">VI · Deep night · Atacama, Chile</p>
+      <h2 class="chapter__name">Vela</h2>
+      <p class="chapter__line">So high and so dry that the night is never quite dark. It is too full of stars. The roof above your bed slides open.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>22.9530° S · 68.1830° W</dd></div>
+        <div><dt>Altitude</dt><dd>2,450 m</dd></div>
+        <div><dt>Suites</dt><dd>10</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="vela" data-cursor="Step inside">Step inside Vela</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 00:40 JOURNAL ============ -->
+<section class="journal" id="journal" data-hour="night" data-time="00:40" data-place="Vela · Atacama">
+  <div class="wrap">
+    <div class="journal__head">
+      <p class="eyebrow">00:40 · Letters from elsewhere</p>
+      <h2 class="h-xl">Read something <em>slowly.</em></h2>
+    </div>
+    <div class="letters" id="letters"></div>
+  </div>
+</section>
+
+<!-- ============ 02:14 REVONTULI ============ -->
+<section class="chapter chapter--right" id="revontuli" data-hour="aurora" data-time="02:14" data-place="Revontuli · Lapland" data-chapter>
+  <div class="chapter__stage">
+    <figure class="chapter__frame">
+      <picture><source media="(orientation: portrait) and (max-width: 1100px)" srcset="assets/img/aurora-p768.webp 768w, assets/img/aurora-p1152.webp 1152w" sizes="75vh"><img src="assets/img/aurora-2600.webp" srcset="assets/img/aurora-1600.webp 1600w, assets/img/aurora-2600.webp 2600w" sizes="100vw" alt="A glass-roofed timber lodge among snow-laden pines under a curtain of green aurora" loading="lazy" decoding="async"></picture>
+    </figure>
+    <div class="chapter__scrim" aria-hidden="true"></div>
+    <p class="chapter__hour" aria-hidden="true">02:14</p>
+    <div class="chapter__text">
+      <p class="eyebrow">VII · The aurora · Saariselkä, Finnish Lapland</p>
+      <h2 class="chapter__name">Revontuli</h2>
+      <p class="chapter__line">At 02:14 a soft chime wakes you. Above the glass, the sky has begun to move.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>68.4194° N · 27.4136° E</dd></div>
+        <div><dt>Altitude</dt><dd>310 m</dd></div>
+        <div><dt>Suites</dt><dd>12</dd></div>
+      </dl>
+      <button class="btn btn--ghost-light" type="button" data-open="revontuli" data-cursor="Step inside">Step inside Revontuli</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03:10 COMPOSE ============ -->
+<section class="compose" id="compose" data-hour="deep" data-time="03:10" data-place="Revontuli · Lapland">
+  <div class="wrap compose__grid">
+    <div class="compose__intro">
+      <p class="eyebrow">03:10 · The darkest hour</p>
+      <h2 class="h-xl">Where will you <em>wake</em> tomorrow?</h2>
+      <p>Answer four quiet questions. We will draw the sanctuary that fits you and send it sealed, the way invitations used to arrive.</p>
+    </div>
+    <form class="composer" id="composer" novalidate>
+      <fieldset>
+        <legend><span class="composer__q">What would you like to feel?</span><span class="composer__hint">Up to two</span></legend>
+        <div class="chips" data-max="2">
+          <label class="chip"><input type="checkbox" name="feel" value="stillness" checked><span>Stillness</span></label>
+          <label class="chip"><input type="checkbox" name="feel" value="wonder"><span>Wonder</span></label>
+          <label class="chip"><input type="checkbox" name="feel" value="warmth"><span>Warmth</span></label>
+          <label class="chip"><input type="checkbox" name="feel" value="solitude"><span>Solitude</span></label>
+          <label class="chip"><input type="checkbox" name="feel" value="romance"><span>Romance</span></label>
+          <label class="chip"><input type="checkbox" name="feel" value="renewal"><span>Renewal</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="composer__q">Which hour do you love most?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="hour" value="cielo"><span>First light</span></label>
+          <label class="chip"><input type="radio" name="hour" value="kiri"><span>Morning mist</span></label>
+          <label class="chip"><input type="radio" name="hour" value="lumen"><span>High noon</span></label>
+          <label class="chip"><input type="radio" name="hour" value="aurum" checked><span>Golden hour</span></label>
+          <label class="chip"><input type="radio" name="hour" value="espejo"><span>Blue hour</span></label>
+          <label class="chip"><input type="radio" name="hour" value="vela"><span>Deep night</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="composer__q">Who is coming?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="party" value="solo"><span>Just me</span></label>
+          <label class="chip"><input type="radio" name="party" value="two" checked><span>The two of us</span></label>
+          <label class="chip"><input type="radio" name="party" value="family"><span>Family</span></label>
+          <label class="chip"><input type="radio" name="party" value="friends"><span>A few friends</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="composer__when">
+        <legend><span class="composer__q">When?</span></legend>
+        <div class="field">
+          <label for="c-month">Month</label>
+          <select id="c-month" name="month"></select>
+        </div>
+        <div class="field">
+          <label for="c-nights">Nights <output id="c-nights-out" for="c-nights">5</output></label>
+          <input type="range" id="c-nights" name="nights" min="3" max="14" value="5">
+        </div>
+      </fieldset>
+      <div class="composer__go">
+        <button class="btn btn--solid" type="submit" data-cursor="Reveal">Draw my sanctuary</button>
+        <p class="composer__note">Each draw weighs your answers against the season. Draw again and the sky may choose differently.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 04:30 RESERVE ============ -->
+<section class="reserve" id="reserve" data-hour="predawn" data-time="04:30" data-place="Before first light">
+  <div class="wrap reserve__grid">
+    <div class="reserve__intro">
+      <p class="eyebrow">04:30 · Before first light</p>
+      <h2 class="h-xl">Hold a <em>date.</em></h2>
+      <p>Tell us when, where and who. A host replies with a proposal written for you, not a booking reference.</p>
+      <dl class="reserve__notes">
+        <div><dt>Concierge</dt><dd>Every hour of the day, in eleven languages</dd></div>
+        <div><dt>Arrival</dt><dd>Private air and road transfers from the nearest airport</dd></div>
+        <div><dt>Minimum stay</dt><dd>Three nights at every sanctuary</dd></div>
+      </dl>
+    </div>
+    <form class="reserve__form" id="reserve-form" novalidate>
+      <div class="field field--full">
+        <label for="r-sanctuary">Sanctuary</label>
+        <select id="r-sanctuary" name="sanctuary" required></select>
+      </div>
+      <div class="field">
+        <label for="r-arrival">Arrival</label>
+        <input type="date" id="r-arrival" name="arrival" required>
+      </div>
+      <div class="field">
+        <label for="r-nights">Nights</label>
+        <input type="number" id="r-nights" name="nights" min="3" max="30" value="5" required>
+      </div>
+      <div class="field">
+        <label for="r-guests">Guests</label>
+        <select id="r-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </div>
+      <div class="field">
+        <label for="r-name">Your name</label>
+        <input type="text" id="r-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field field--full">
+        <label for="r-email">Email</label>
+        <input type="email" id="r-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field field--full">
+        <label for="r-wish">A wish, if you have one</label>
+        <textarea id="r-wish" name="wish" rows="3" placeholder="An anniversary. A fear of heights. A love of rain."></textarea>
+      </div>
+      <p class="reserve__error" id="reserve-error" role="alert" hidden></p>
+      <div class="field--full reserve__go">
+        <button class="btn btn--solid" type="submit">Compose my request</button>
+      </div>
+      <div class="reserve__done" id="reserve-done" hidden tabindex="-1"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 05:40 FOOTER · DAWN AGAIN ============ -->
+<footer class="foot" data-hour="dawn" data-time="05:40" data-place="Cielo · Dolomites">
+  <div class="wrap">
+    <div class="foot__top">
+      <p class="foot__line">The night is nearly over. <em>Somewhere, it is already dawn.</em></p>
+      <a class="btn btn--solid" href="#top" data-rewind data-cursor="Rewind">Return to first light</a>
+    </div>
+    <div class="foot__cols">
+      <div><p class="eyebrow">The seven hours</p><ul id="foot-sanctuaries"></ul></div>
+      <div><p class="eyebrow">Wander</p><ul>
+        <li><a href="#live-sky">The day, right now</a></li>
+        <li><a href="#breathe">One minute of breathing</a></li>
+        <li><a href="#journal">Letters from elsewhere</a></li>
+        <li><a href="#compose">Draw a sanctuary</a></li>
+      </ul></div>
+      <div><p class="eyebrow">The house</p><ul>
+        <li>Founded on the idea that rest is a place</li>
+        <li>No more than 28 guests at any sanctuary</li>
+        <li>Every sanctuary runs on its own sun, wind or water</li>
+      </ul></div>
+    </div>
+    <p class="foot__word" aria-hidden="true">Aurelune</p>
+    <div class="foot__base">
+      <span>© 2026 Aurelune · Seven sanctuaries, one day</span>
+      <span>A concept for a house of journeys, with photographs and film generated for it.</span>
+      <span class="foot__credit">Designed by <b>Ian Fredrick Alindi</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DIALOGS ============ -->
+<dialog class="menu" id="menu" data-lenis-prevent aria-label="The day, all seven sanctuaries">
+  <div class="menu__inner">
+    <div class="menu__top">
+      <p class="eyebrow">The day, in seven hours</p>
+      <button class="navbtn" type="button" data-close>Close <span class="x" aria-hidden="true"></span></button>
+    </div>
+    <div class="menu__body">
+      <ol class="menu__list" id="menu-list"></ol>
+      <div class="menu__preview" aria-hidden="true"><div class="menu__frames" id="menu-frames"></div><p class="menu__caption" id="menu-caption"></p></div>
+    </div>
+    <div class="menu__foot">
+      <a href="#live-sky" data-close-nav>The day, right now</a>
+      <a href="#breathe" data-close-nav>Breathe for a minute</a>
+      <a href="#journal" data-close-nav>Letters</a>
+      <a href="#compose" data-close-nav>Draw a sanctuary</a>
+      <a href="#reserve" data-close-nav>Reserve</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="drawer" id="drawer" data-lenis-prevent aria-labelledby="drawer-title">
+  <button class="drawer__close navbtn" type="button" data-close>Close <span class="x" aria-hidden="true"></span></button>
+  <div class="drawer__inner" id="drawer-inner"></div>
+</dialog>
+
+<dialog class="reader" id="reader" data-lenis-prevent aria-labelledby="reader-title">
+  <button class="reader__close navbtn" type="button" data-close>Close <span class="x" aria-hidden="true"></span></button>
+  <article class="reader__inner" id="reader-inner"></article>
+</dialog>
+
+<dialog class="reveal" id="reveal" data-lenis-prevent aria-label="Your sanctuary">
+  <button class="reveal__close navbtn" type="button" data-close>Close <span class="x" aria-hidden="true"></span></button>
+  <div class="reveal__stage">
+    <div class="envelope" id="envelope">
+      <div class="envelope__back"></div>
+      <div class="envelope__letter" id="envelope-letter"></div>
+      <div class="envelope__front"></div>
+      <div class="envelope__flap"></div>
+      <div class="envelope__seal"><svg><use href="#emblem"/></svg></div>
+    </div>
+    <p class="reveal__wait" id="reveal-wait">The sky is choosing…</p>
+  </div>
+  <div class="reveal__card" id="reveal-card" hidden></div>
+</dialog>
+
+<div class="nudge" id="nudge" hidden>
+  <span class="nudge__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+  <p>This day has a soundtrack.</p>
+  <button class="navbtn" type="button" id="nudge-play">Listen</button>
+  <button class="nudge__x" type="button" id="nudge-x" aria-label="Dismiss"><span class="x" aria-hidden="true"></span></button>
+</div>
+
+<audio id="ambience" src="assets/media/ambience.mp3" loop preload="none"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>/*@JS*/</script>

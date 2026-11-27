@@ -1,0 +1,15 @@
+{
+  "name": "aurelune",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurelune: seven sanctuaries at the quiet edges of the earth, told as a single day from first light to the aurora.",
+  "author": "Ian Fredrick Alindi",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx --yes serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
