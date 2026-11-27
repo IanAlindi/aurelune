@@ -790,7 +790,8 @@ function shimmer(container, count = 60) {
 const audio = $('#ambience'); const sBtn = $('#sound-toggle');
 const visBars = $$('.vis__bars i', sBtn);
 const snd = {
-  on: false, want: store.get('aurelune-sound') !== 'off' && !SAVE,
+  // Embedded previews (the Claude Artifact copy) set AURELUNE_NO_AUTOPLAY so they start muted.
+  on: false, want: store.get('aurelune-sound') !== 'off' && !SAVE && window.AURELUNE_NO_AUTOPLAY !== true,
   ctx: null, gain: null, filter: null, analyser: null, data: null, base: .7, lastF: 0, levels: visBars.map(() => .14)
 };
 function setVis(state) { // 'on' | 'waiting' | 'off'

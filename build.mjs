@@ -18,5 +18,6 @@ try { rmSync(out, { recursive: true, force: true }); } catch (e) { /* folder in 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'public'), out, { recursive: true });
 writeFileSync(join(out, 'index.html'), `<!doctype html>\n<html lang="en">\n${page}\n</html>\n`);
-writeFileSync(join(out, 'page.html'), page);
+// The Artifact copy opens inside Claude's side panel, which can keep playing while hidden: start it muted.
+writeFileSync(join(out, 'page.html'), page.replace('<script>(function () {', '<script>window.AURELUNE_NO_AUTOPLAY = true;</script>\n<script>(function () {'));
 console.log(`dist/ built (page ${(page.length / 1024).toFixed(1)} KB)`);
